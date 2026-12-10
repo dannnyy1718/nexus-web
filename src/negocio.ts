@@ -125,6 +125,8 @@ const NEGOCIO = { '@id': `${SITIO}/#negocio` }
 // Nodo del negocio (auditoría SEO + GEO 2026-12-10): va en el @graph de TODAS las páginas con ficha, con el mismo
 // @id. Antes solo estaba en la portada y las demás páginas decían "lo presta #negocio" sin decir quién era; Google no
 // garantiza unir un @id entre páginas distintas, y las IA a veces leen una sola página. Un solo lugar = no se desordena.
+const MAPA_NODRA = 'https://maps.google.com/?cid=3779534070812389258'
+
 function fichaNegocio() {
   return {
     '@type': 'ProfessionalService',
@@ -154,7 +156,15 @@ function fichaNegocio() {
     ],
     // Perfiles oficiales: le confirman a Google y a las IA que la página y las redes son la misma empresa.
     // Agregar aquí Instagram cuando NODRA tenga cuenta propia.
-    sameAs: ['https://www.facebook.com/profile.php?id=61595330230362', 'https://www.tiktok.com/@nexus.tech.co'],
+    // Perfil de Empresa en Google (verificado 2026-12-08): une la web con la ficha de Maps (auditoría 2026-12-10).
+    // Sacado del enlace de reseñas de NODRA (g.page/r/CYovQms2mnM0EAI), que lleva a la ficha 0x34739a366b422f8a = cid
+    // 3779534070812389258. Si Google cambia la ficha, copiar el nuevo enlace desde el Perfil (botón Compartir).
+    sameAs: [
+      'https://www.facebook.com/profile.php?id=61595330230362',
+      'https://www.tiktok.com/@nexus.tech.co',
+      MAPA_NODRA,
+    ],
+    hasMap: MAPA_NODRA,
     // Mismo horario que el pie de página y el Perfil de Empresa en Google
     openingHoursSpecification: HORARIO.map((h) => ({
       '@type': 'OpeningHoursSpecification',

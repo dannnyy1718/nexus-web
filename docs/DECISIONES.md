@@ -353,5 +353,7 @@ cómo están escritas las respuestas y las señales de quién es NODRA.
 - **Fechas:** solo cambian páginas web y tienda (2026-12-10), porque cambió su texto. La guía sigue en 12-nov: sus
   precios no se volvieron a revisar (eso toca en enero de 2027). Los avisos de "fecha distinta al Last-Modified" son
   del deploy de Firebase: no se cambian fechas para que coincidan.
-- **Quedó pendiente (necesita a Danny):** `hasMap` + Perfil de Google en `sameAs` (falta el enlace de Maps), TikTok
+- **Perfil de Google unido (mismo día):** `hasMap` y `sameAs` con `https://maps.google.com/?cid=3779534070812389258`,
+  sacado del enlace de reseñas de NODRA (g.page/r/CYovQms2mnM0EAI → ficha 0x34739a366b422f8a).
+- **Quedó pendiente (necesita a Danny):** TikTok
   @nexus.tech.co, CORISOC como 2.º trabajo real (permiso del pastor), NIT/RUT en términos (abogado o contador).
