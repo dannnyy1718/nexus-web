@@ -445,10 +445,20 @@ export default function App() {
                     </p>
                     {/* Dato con fuente y año (2026-11-04, sacado de la página de ProColombia "Software y servicios TI"):
                         las IA citan más los textos con cifras verificables. Es de 2021: si sale un dato más nuevo de IDC,
-                        cambiarlo aquí con su año. Nunca poner cifras sin fuente (regla 8.6). */}
+                        cambiarlo aquí con su año. Nunca poner cifras sin fuente (regla 8.6). 2026-12-10 (auditoría):
+                        enlazado a la página de ProColombia (Invest in Colombia), que lo dice con la cifra de IDC. */}
                     <p>
                       Hago el software desde Ibagué, en un país que en 2021 fue el tercer mercado de tecnología más grande
-                      de Latinoamérica, según la firma de estudios IDC.
+                      de Latinoamérica, según la firma de estudios IDC (
+                      <a
+                        href="https://investincolombia.com.co/en/sectors/it-and-creative-industries/software-it"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-cian underline underline-offset-4 hover:decoration-2"
+                      >
+                        fuente: ProColombia
+                      </a>
+                      ).
                     </p>
                     <p>
                       Trabajo directo contigo: me escribes por WhatsApp, te explico todo en palabras sencillas y no

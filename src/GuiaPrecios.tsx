@@ -64,7 +64,12 @@ export default function GuiaPrecios() {
             Aparte se paga el dominio, de $60.000 a $120.000 al año. También hay opciones gratis para empezar.
           </p>
           <p className="mt-4 text-sm text-bruma">
-            Por Danny Javier Díaz, fundador de NODRA · Actualizado el{' '}
+            {/* La firma lleva a "Quién está detrás" (auditoría 2026-12-10): quién escribió la guía y su formación */}
+            Por{' '}
+            <a href="/#quienes-somos" rel="author" className={enlace}>
+              Danny Javier Díaz
+            </a>
+            , fundador de NODRA · Actualizado el{' '}
             <time dateTime={GUIA_ACTUALIZADA}>{GUIA_ACTUALIZADA_VISIBLE}</time>
           </p>
 
@@ -81,7 +86,18 @@ export default function GuiaPrecios() {
                   <div className="mt-3 h-2.5 rounded-full bg-linea" aria-hidden="true">
                     <div className={`h-full min-w-2.5 rounded-full bg-verde ${largoBarra[i]}`} />
                   </div>
-                  <p className="mt-3 text-bruma">{p.trae}</p>
+                  <p className="mt-3 text-bruma">
+                    {p.trae}
+                    {/* Fuente oficial cuando la hay (auditoría 2026-12-10) */}
+                    {'fuente' in p && p.fuente && (
+                      <>
+                        {' '}
+                        <a href={p.fuente} target="_blank" rel="noopener noreferrer" className={enlace}>
+                          Ver la nota de MinTIC
+                        </a>
+                      </>
+                    )}
+                  </p>
                 </li>
               ))}
             </ol>

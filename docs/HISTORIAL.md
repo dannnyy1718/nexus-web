@@ -67,6 +67,18 @@ verificado en vivo el mismo día. **Falta:** el paso 6 (~12-dic).
 **Si algo se complica** (los botones hacen saltar la página, baja Lighthouse o el HTML pre-armado deja de traer los 4
 servicios): parar y avisarle a Danny para volver a Fable. No improvisar.
 
+## 2026-12-10: auditoría SEO + GEO y grupo A (SIN PUBLICAR)
+- Auditoría completa con 4 revisores: **Search SEO 85,4 (B) · IA 71,3 (C)**. Informe en
+  `~/.claude/plugins/data/claude-seo-ai-claude-seo-ai/runs/nodrasoft.com/2026-12-10T17-14-13Z/report.md`.
+- Hecho (decisión 42): frase de respuesta bajo "¿Cuánto cuesta…?" en páginas web y tienda, y bajo "¿WhatsApp o pagos
+  en línea?"; datos del negocio en todas las páginas (+ rango de precios); fundador con su formación; firma de la guía
+  con enlace; planes de Agenda "al mes"; leyes, IDC y Kolau con su fuente oficial (Kolau ahora dice MinTIC, no la
+  Alcaldía); ficha en privacidad y términos; fechas de páginas web y tienda al 10-dic (página y sitemap).
+- Revisado: `npm run build` sin errores; 0 preguntas sin respuesta directa; capturas a 360 px de tienda y guía bien.
+- ▶ Falta: OK de Danny → `npx -y firebase-tools deploy --only hosting`, verificar en vivo y pedir reindexar páginas
+  web y tienda en Search Console. Pendiente de Danny: enlace de Maps del Perfil, TikTok, permiso CORISOC.
+- ▶ Enero 2027: volver a revisar los precios de la guía (dice "Precios 2026").
+
 ## 2026-11-23: auditoría del lunes (solo revisión, nada cambió)
 - `npm audit` 0 fallas; Mozilla Observatory **A+ (130)**; encabezados completos; `www` y `http` llevan con 301 a
   `https://nodrasoft.com/`; la dirección vieja `nexus-tech-co.web.app` responde pero su canonical apunta a nodrasoft.com.

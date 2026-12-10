@@ -15,8 +15,8 @@ export const OTROS_NOMBRES = ['NodraSoft', 'nodrasoft.com']
 // public/sitemap.xml. Cambiarla SOLO cuando cambie el contenido de esa página, no por cambiarla (sería engañar).
 export const ACTUALIZADA = {
   inicio: '2026-11-12',
-  paginasWeb: '2026-11-12',
-  tienda: '2026-11-12',
+  paginasWeb: '2026-12-10',
+  tienda: '2026-12-10',
   citas: '2026-11-12',
 } as const
 
@@ -122,6 +122,71 @@ export const preguntas = [
 
 const NEGOCIO = { '@id': `${SITIO}/#negocio` }
 
+// Nodo del negocio (auditoría SEO + GEO 2026-12-10): va en el @graph de TODAS las páginas con ficha, con el mismo
+// @id. Antes solo estaba en la portada y las demás páginas decían "lo presta #negocio" sin decir quién era; Google no
+// garantiza unir un @id entre páginas distintas, y las IA a veces leen una sola página. Un solo lugar = no se desordena.
+function fichaNegocio() {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': `${SITIO}/#negocio`,
+    name: 'NODRA',
+    alternateName: OTROS_NOMBRES,
+    slogan: LEMA,
+    description:
+      'Páginas web, tiendas en línea, citas y reservas y apps a la medida en Ibagué, Tolima, con reglas de acceso estrictas y conexión cifrada.',
+    url: `${SITIO}/`,
+    logo: `${SITIO}/apple-touch-icon.png`,
+    image: `${SITIO}/og.jpg`,
+    telephone: `+${WHATSAPP_NUMERO}`,
+    email: CORREO,
+    // Resumen de PRECIOS para la ficha (auditoría SEO 2026-12-10). Si cambian los precios, cambiarlo también.
+    priceRange: '$1.000.000 a $3.500.000+ COP',
+    founder: { '@id': `${SITIO}/#fundador` },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: CIUDAD,
+      addressRegion: DEPARTAMENTO,
+      addressCountry: 'CO',
+    },
+    areaServed: [
+      { '@type': 'City', name: CIUDAD },
+      { '@type': 'AdministrativeArea', name: DEPARTAMENTO },
+    ],
+    // Perfiles oficiales: le confirman a Google y a las IA que la página y las redes son la misma empresa.
+    // Agregar aquí Instagram cuando NODRA tenga cuenta propia.
+    sameAs: ['https://www.facebook.com/profile.php?id=61595330230362', 'https://www.tiktok.com/@nexus.tech.co'],
+    // Mismo horario que el pie de página y el Perfil de Empresa en Google
+    openingHoursSpecification: HORARIO.map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.dias,
+      opens: h.abre,
+      closes: h.cierra,
+    })),
+    knowsAbout: [
+      'Diseño de páginas web',
+      'Desarrollo de aplicaciones móviles',
+      'Desarrollo web',
+      'Ciberseguridad',
+      'Seguridad en la nube',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios de NODRA',
+      // Con su rango de precio (estudio 2026-11-02): Google y las IA pueden responder "¿cuánto cuesta?"
+      itemListElement: PRECIOS.map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: p.tipo, description: p.incluye, provider: NEGOCIO },
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          priceCurrency: 'COP',
+          minPrice: p.desde,
+          ...(p.hasta ? { maxPrice: p.hasta } : {}),
+        },
+      })),
+    },
+  }
+}
+
 // Ficha para Google y las IA: qué es NODRA, dónde está y qué ofrece.
 // Va en un solo @graph con @id para que Google sepa que el sitio, la página, el negocio, su fundador y las
 // preguntas son la misma entidad (auditoría SEO 2026-10-24). El nodo WebSite le da a Google el nombre "NODRA".
@@ -149,68 +214,20 @@ export function datosEstructurados() {
         about: NEGOCIO,
         primaryImageOfPage: `${SITIO}/og.jpg`,
       },
-      {
-        '@type': 'ProfessionalService',
-        '@id': `${SITIO}/#negocio`,
-        name: 'NODRA',
-        alternateName: OTROS_NOMBRES,
-        slogan: LEMA,
-        description:
-          'Páginas web, tiendas en línea, citas y reservas y apps a la medida en Ibagué, Tolima, con reglas de acceso estrictas y conexión cifrada.',
-        url: `${SITIO}/`,
-        logo: `${SITIO}/apple-touch-icon.png`,
-        image: `${SITIO}/og.jpg`,
-        telephone: `+${WHATSAPP_NUMERO}`,
-        email: CORREO,
-        founder: { '@id': `${SITIO}/#fundador` },
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: CIUDAD,
-          addressRegion: DEPARTAMENTO,
-          addressCountry: 'CO',
-        },
-        areaServed: [
-          { '@type': 'City', name: CIUDAD },
-          { '@type': 'AdministrativeArea', name: DEPARTAMENTO },
-        ],
-        // Perfiles oficiales: le confirman a Google y a las IA que la página y las redes son la misma empresa.
-        // Agregar aquí Instagram cuando NODRA tenga cuenta propia.
-        sameAs: ['https://www.facebook.com/profile.php?id=61595330230362', 'https://www.tiktok.com/@nexus.tech.co'],
-        // Mismo horario que el pie de página y el Perfil de Empresa en Google
-        openingHoursSpecification: HORARIO.map((h) => ({
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: h.dias,
-          opens: h.abre,
-          closes: h.cierra,
-        })),
-        knowsAbout: [
-          'Diseño de páginas web',
-          'Desarrollo de aplicaciones móviles',
-          'Desarrollo web',
-          'Ciberseguridad',
-          'Seguridad en la nube',
-        ],
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: 'Servicios de NODRA',
-          // Con su rango de precio (estudio 2026-11-02): Google y las IA pueden responder "¿cuánto cuesta?"
-          itemListElement: PRECIOS.map((p) => ({
-            '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name: p.tipo, description: p.incluye, provider: NEGOCIO },
-            priceSpecification: {
-              '@type': 'PriceSpecification',
-              priceCurrency: 'COP',
-              minPrice: p.desde,
-              ...(p.hasta ? { maxPrice: p.hasta } : {}),
-            },
-          })),
-        },
-      },
+      fichaNegocio(),
       {
         '@type': 'Person',
         '@id': `${SITIO}/#fundador`,
         name: 'Danny Javier Díaz',
         jobTitle: 'Fundador',
+        // Misma formación del texto visible "Mi formación y cómo trabajo" (auditoría 2026-12-10). Es estudiante de
+        // ingeniería: NO poner "Ingeniero" hasta que tenga el título. sameAs (LinkedIn) solo cuando Danny lo confirme.
+        url: `${SITIO}/#quienes-somos`,
+        alumniOf: [
+          { '@type': 'EducationalOrganization', name: 'SENA' },
+          { '@type': 'CollegeOrUniversity', name: 'Politécnico Grancolombiano' },
+        ],
+        knowsAbout: ['Desarrollo web', 'Desarrollo de aplicaciones', 'Seguridad de la información'],
         worksFor: NEGOCIO,
       },
       {
@@ -303,6 +320,17 @@ export function datosAppCitas() {
           price: p.precio === '$0' ? '0' : p.precio.replace(/\D/g, ''),
           priceCurrency: 'COP',
           description: p.paraQuien,
+          // "al mes" también para las máquinas (auditoría 2026-12-10): unitCode MON = un mes
+          ...(p.precio.includes('al mes')
+            ? {
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: p.precio.replace(/\D/g, ''),
+                  priceCurrency: 'COP',
+                  referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+                },
+              }
+            : {}),
         })),
       },
       {
@@ -315,6 +343,7 @@ export function datosAppCitas() {
           acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
         })),
       },
+      fichaNegocio(),
     ],
   }
 }
@@ -438,6 +467,7 @@ export function datosPaginasWeb() {
           acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
         })),
       },
+      fichaNegocio(),
     ],
   }
 }
@@ -466,11 +496,14 @@ export const cuandoSirveTienda = [
 
 // Lo que pide la ley para vender en línea en Colombia, en pocas palabras. No es asesoría legal (la página lo dice).
 // La factura electrónica va en las preguntas frecuentes. Si cambia una ley, cambiarla aquí.
-export const leyVenderEnLinea = [
-  'Quién vende y cómo contactarte (Ley 1480)',
-  'El precio total antes de pagar',
-  'Devoluciones dentro de 5 días hábiles (Ley 1480, art. 47)',
-  'Permiso del cliente para guardar sus datos (Ley 1581)',
+// Cada ley enlaza su texto oficial (auditoría 2026-12-10): un dato con fuente se cree y se cita más.
+const LEY_1480 = 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44306'
+const LEY_1581 = 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981'
+export const leyVenderEnLinea: { texto: string; ley?: string; enlace?: string }[] = [
+  { texto: 'Quién vende y cómo contactarte', ley: 'Ley 1480', enlace: LEY_1480 },
+  { texto: 'El precio total antes de pagar' },
+  { texto: 'Devoluciones dentro de 5 días hábiles', ley: 'Ley 1480, art. 47', enlace: LEY_1480 },
+  { texto: 'Permiso del cliente para guardar sus datos', ley: 'Ley 1581', enlace: LEY_1581 },
 ]
 
 export const preguntasTienda = [
@@ -568,6 +601,7 @@ export function datosTienda() {
           acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
         })),
       },
+      fichaNegocio(),
     ],
   }
 }
@@ -592,7 +626,9 @@ export const preciosMercado = [
     nivel: 'Gratis',
     precio: '$0 para empezar',
     hasta: 0,
-    trae: 'La armas tú con una plantilla. Ejemplo: el plan de digitalización de la Alcaldía de Ibagué con Kolau.',
+    trae: 'La armas tú con una plantilla. Ejemplo: el plan de digitalización del Ministerio TIC con Kolau.',
+    // Fuente oficial (auditoría 2026-12-10). Antes decía "de la Alcaldía de Ibagué", pero la nota oficial es de MinTIC.
+    fuente: 'https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/126655:Empresarios-del-pais-podran-crear-paginas-web-gratis-y-en-solo-15-minutos-para-sus-negocios',
   },
   {
     nivel: 'Básica',
@@ -626,7 +662,7 @@ export const preguntasGuia = [
   {
     pregunta: '¿Se puede tener una página web gratis?',
     respuesta:
-      'Sí. Hay programas gratis, como el de la Alcaldía de Ibagué con Kolau, y constructores donde la armas tú. Sirven para empezar; el costo es tu tiempo, y el dominio propio o las funciones extra suelen ser pagos.',
+      'Sí. Hay programas gratis, como el del Ministerio TIC con Kolau, y constructores donde la armas tú. Sirven para empezar; el costo es tu tiempo, y el dominio propio o las funciones extra suelen ser pagos.',
   },
   {
     pregunta: '¿Cuánto cuesta el dominio (tunegocio.com) en Colombia?',
@@ -695,6 +731,39 @@ export function datosGuia() {
           acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
         })),
       },
+      fichaNegocio(),
     ],
   }
 }
+
+// ---------- Ficha mínima de las páginas legales (auditoría SEO 2026-12-10) ----------
+// Antes /privacidad y /terminos no tenían ninguna. No compiten en Google: es para que digan de quién son.
+// La fecha es la de "Vigente desde" de cada página: si cambia la vigencia, cambiarla aquí también.
+function fichaLegal(ruta: string, nombre: string, fecha: string) {
+  const url = `${SITIO}/${ruta}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: `${nombre} | NODRA`,
+        inLanguage: 'es-CO',
+        dateModified: fecha,
+        isPartOf: { '@id': `${SITIO}/#website` },
+        publisher: NEGOCIO,
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITIO}/` },
+            { '@type': 'ListItem', position: 2, name: nombre, item: url },
+          ],
+        },
+      },
+      fichaNegocio(),
+    ],
+  }
+}
+export const datosPrivacidad = () => fichaLegal('privacidad', 'Aviso de privacidad', '2026-11-02')
+export const datosTerminos = () => fichaLegal('terminos', 'Términos y condiciones', '2026-10-24')

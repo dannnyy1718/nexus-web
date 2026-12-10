@@ -87,8 +87,14 @@ export default function PaginasWeb() {
         {/* Precio grande y a la vista (regla 8.3 y Ley 1480); el detalle plegado para no llenar de texto */}
         <section id="precio" className="mt-16 scroll-mt-8">
           <h2 className={titulo2}>¿Cuánto cuesta una página web en Ibagué?</h2>
+          {/* Respuesta en una frase que se entiende sola, justo debajo de la pregunta (auditoría SEO + GEO
+              2026-12-10): antes solo había la cifra, y las IA no citan una cifra suelta. Precio de PRECIOS[0]. */}
+          <p className="mt-4 max-w-[42rem] text-lg">
+            En NODRA, una página web para un negocio en Ibagué cuesta de {rangoPrecio(PRECIO_PAGINA_WEB)} pesos, según
+            cuántas secciones tenga y si escribimos los textos por ti. Aparte se paga el dominio. El precio exacto te llega
+            por escrito y sin costo, antes de empezar.
+          </p>
           <p className="mt-5 text-3xl font-semibold text-verde tabular-nums md:text-4xl">{rangoPrecio(PRECIO_PAGINA_WEB)}</p>
-          <p className="mt-2 text-bruma">El precio exacto te llega por escrito y sin costo, antes de empezar.</p>
           {/* Hacia la guía de precios del mercado (decisión 37): quien compara precios encuentra la comparación aquí */}
           <a href="/cuanto-cuesta-una-pagina-web-ibague" className="enlace-flecha mt-3">
             Comparar con otros precios de Ibagué

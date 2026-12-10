@@ -8,7 +8,7 @@ import PaginasWeb from './PaginasWeb'
 import TiendaVirtual from './TiendaVirtual'
 import GuiaPrecios from './GuiaPrecios'
 import NoEncontrada from './NoEncontrada'
-export { datosEstructurados, datosAppCitas, datosPaginasWeb, datosTienda, datosGuia } from './negocio'
+export { datosEstructurados, datosAppCitas, datosPaginasWeb, datosTienda, datosGuia, datosPrivacidad, datosTerminos } from './negocio'
 
 const paginas = { inicio: App, privacidad: Privacidad, terminos: Terminos, appCitas: AppCitas, paginasWeb: PaginasWeb, tiendaVirtual: TiendaVirtual, guia: GuiaPrecios, noEncontrada: NoEncontrada }
 

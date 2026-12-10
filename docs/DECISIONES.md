@@ -333,3 +333,25 @@ Qué se decidió y por qué, para no repetir discusiones ni deshacer algo sin sa
 - **Google:** los 4 textos y enlaces siguen en el HTML pre-armado; solo se esconden con una clase en celular.
 - **Lo que NO se hizo, a propósito (opinión de Fable):** ✓ en la primera pantalla (choca con la decisión 34), cifra de
   negocios de la Agenda (aún pequeña), texto en el botón fijo (medir `web-fijo` primero), tocar Precios o el mapa.
+
+## 42. Grupo A de la auditoría SEO + GEO (2026-12-10)
+Auditoría completa (4 revisores): Search SEO 85,4 (B) · IA 71,3 (C). La técnica está casi perfecta; lo que faltaba era
+cómo están escritas las respuestas y las señales de quién es NODRA.
+- **Respuesta en una frase bajo cada "¿Cuánto cuesta…?"** (/paginas-web-ibague y /tienda-virtual-ibague) y bajo
+  "¿Pedidos por WhatsApp o pagos en línea?". Por qué: las IA citan pasajes que se entienden solos; una cifra suelta no
+  se cita. La cifra grande se queda como apoyo visual. Los precios salen de `PRECIOS` (un solo lugar).
+- **`fichaNegocio()`**: el nodo ProfessionalService va en el @graph de TODAS las páginas con ficha, mismo @id. Google no
+  garantiza unir un @id entre páginas distintas. Se le agregó `priceRange` (cambiarlo si cambian los precios).
+- **Fundador:** `url`, `alumniOf` (SENA, Politécnico Grancolombiano) y `knowsAbout`, igual al texto visible. Nunca
+  "Ingeniero" hasta tener el título. La firma de la guía enlaza a `/#quienes-somos`.
+- **Planes de Agenda con "al mes" para las máquinas** (`UnitPriceSpecification`, `unitCode: MON`).
+- **Fuentes oficiales enlazadas:** Ley 1480 y Ley 1581 (Gestor Normativo de Función Pública), dato IDC (página de
+  ProColombia / Invest in Colombia) y Kolau (nota de MinTIC). Todos los enlaces se comprobaron el 2026-12-10.
+- **Kolau:** decía "plan de la Alcaldía de Ibagué con Kolau"; la única fuente oficial encontrada es de MinTIC con la
+  OEA, así que ahora dice "del Ministerio TIC". Si Danny tiene una fuente de la Alcaldía, se puede volver a nombrar.
+- **/privacidad y /terminos** tienen ficha mínima (WebPage + migas + negocio) con su fecha de vigencia.
+- **Fechas:** solo cambian páginas web y tienda (2026-12-10), porque cambió su texto. La guía sigue en 12-nov: sus
+  precios no se volvieron a revisar (eso toca en enero de 2027). Los avisos de "fecha distinta al Last-Modified" son
+  del deploy de Firebase: no se cambian fechas para que coincidan.
+- **Quedó pendiente (necesita a Danny):** `hasMap` + Perfil de Google en `sameAs` (falta el enlace de Maps), TikTok
+  @nexus.tech.co, CORISOC como 2.º trabajo real (permiso del pastor), NIT/RUT en términos (abogado o contador).

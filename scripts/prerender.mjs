@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
-const { render, datosEstructurados, datosAppCitas, datosPaginasWeb, datosTienda, datosGuia } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
+const { render, datosEstructurados, datosAppCitas, datosPaginasWeb, datosTienda, datosGuia, datosPrivacidad, datosTerminos } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 const paginas = {
   'index.html': 'inicio',
   'privacidad.html': 'privacidad',
@@ -15,7 +15,8 @@ const paginas = {
   '404.html': 'noEncontrada',
 }
 // Ficha Schema.org de cada página que la tiene
-const fichas = { inicio: datosEstructurados, appCitas: datosAppCitas, paginasWeb: datosPaginasWeb, tiendaVirtual: datosTienda, guia: datosGuia }
+// Privacidad y términos tienen ficha desde la auditoría SEO del 2026-12-10
+const fichas = { inicio: datosEstructurados, appCitas: datosAppCitas, paginasWeb: datosPaginasWeb, tiendaVirtual: datosTienda, guia: datosGuia, privacidad: datosPrivacidad, terminos: datosTerminos }
 
 // Letras pedidas desde el primer instante (2026-11-04, decisión 36). Sin esto el navegador las descubría tarde
 // (a los ~200 ms, al leer el CSS), pintaba el título con otra letra y, al llegar la buena, el título crecía y empujaba

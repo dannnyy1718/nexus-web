@@ -80,7 +80,12 @@ export default function TiendaVirtual() {
         {/* Las dos formas de cobrar se MUESTRAN con una foto en vez de explicarse */}
         <section className="mt-16">
           <h2 className={titulo2}>¿Pedidos por WhatsApp o pagos en línea?</h2>
-          <p className="mt-3 text-lg text-bruma">Escoge una. Puedes cambiar después.</p>
+          {/* Respuesta que se entiende sola (auditoría SEO + GEO 2026-12-10); las fotos de abajo la muestran */}
+          <p className="mt-3 max-w-[42rem] text-lg text-bruma">
+            Con pedidos por WhatsApp, el cliente elige en tu tienda y el pedido te llega por WhatsApp: cobras como ya lo
+            haces y sin comisión. Con pagos en línea, te paga en la tienda a cualquier hora y la empresa de pagos cobra
+            un pequeño porcentaje. Escoge una: puedes cambiar después.
+          </p>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {formasDeCobrar.map((f, i) => (
               <div key={f.titulo}>
@@ -111,8 +116,13 @@ export default function TiendaVirtual() {
         {/* Precio grande y a la vista (regla 8.3 y Ley 1480); el detalle plegado para no llenar de texto */}
         <section id="precio" className="mt-16 scroll-mt-8">
           <h2 className={titulo2}>¿Cuánto cuesta una tienda virtual en Ibagué?</h2>
+          {/* Respuesta en una frase que se entiende sola (auditoría SEO + GEO 2026-12-10). Precio de PRECIOS[1]. */}
+          <p className="mt-4 max-w-[42rem] text-lg">
+            En NODRA, una tienda virtual para un negocio en Ibagué cuesta de {rangoPrecio(PRECIO_TIENDA)} pesos. Depende de
+            si el cliente paga en la tienda o te pide por WhatsApp, de cuántos productos subimos al empezar y de si tienen
+            tallas o sabores. El precio exacto te llega por escrito y sin costo, antes de empezar.
+          </p>
           <p className="mt-5 text-3xl font-semibold text-verde tabular-nums md:text-4xl">{rangoPrecio(PRECIO_TIENDA)}</p>
-          <p className="mt-2 text-bruma">El precio exacto te llega por escrito y sin costo, antes de empezar.</p>
           <details className="pregunta mt-4 border-y border-linea">
             <summary>¿Qué cambia el precio y qué se paga aparte?</summary>
             <div className="grid gap-6 pb-5 text-bruma md:grid-cols-2">
@@ -176,11 +186,29 @@ export default function TiendaVirtual() {
           <p className="mt-3 text-lg text-bruma">Tu tienda lo trae listo:</p>
           <ul className="mt-4 grid gap-3 text-lg">
             {leyVenderEnLinea.map((t) => (
-              <li key={t} className="flex items-center gap-3">
+              <li key={t.texto} className="flex items-center gap-3">
                 <span className="text-verde" aria-hidden="true">
                   ✓
                 </span>
-                {t}
+                <span>
+                  {t.texto}
+                  {/* La ley enlaza su texto oficial en Función Pública (auditoría 2026-12-10) */}
+                  {t.ley && t.enlace && (
+                    <>
+                      {' '}
+                      (
+                      <a
+                        href={t.enlace}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-cian underline underline-offset-4 hover:decoration-2"
+                      >
+                        {t.ley}
+                      </a>
+                      )
+                    </>
+                  )}
+                </span>
               </li>
             ))}
           </ul>
