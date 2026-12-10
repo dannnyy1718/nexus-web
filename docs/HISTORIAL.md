@@ -78,7 +78,7 @@ servicios): parar y avisarle a Danny para volver a Fable. No improvisar.
 - **PUBLICADO** con OK de Danny ("publica") el 2026-12-10 y verificado en vivo: las 7 páginas responden 200 con la
   ficha del negocio; frases nuevas, leyes, firma, nota de MinTIC, "al mes" y lastmod 10-dic presentes; encabezados de
   seguridad intactos. ▶ Falta: Danny pide reindexar páginas web y tienda en Search Console. Pendiente de Danny: enlace de Maps del Perfil, TikTok, permiso CORISOC.
-- Mismo día: ficha del negocio unida al Perfil de Google (`hasMap` + `sameAs` con el enlace de Maps de NODRA).
+- Mismo día: ficha del negocio unida al Perfil de Google (`hasMap` + `sameAs` con el enlace de Maps de NODRA); PUBLICADO con OK y verificado en vivo.
 - ▶ Enero 2027: volver a revisar los precios de la guía (dice "Precios 2026").
 
 ## 2026-11-23: auditoría del lunes (solo revisión, nada cambió)
