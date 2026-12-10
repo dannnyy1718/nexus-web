@@ -67,7 +67,7 @@ verificado en vivo el mismo día. **Falta:** el paso 6 (~12-dic).
 **Si algo se complica** (los botones hacen saltar la página, baja Lighthouse o el HTML pre-armado deja de traer los 4
 servicios): parar y avisarle a Danny para volver a Fable. No improvisar.
 
-## 2026-12-10: auditoría SEO + GEO y grupo A (SIN PUBLICAR)
+## 2026-12-10: auditoría SEO + GEO y grupo A (publicado)
 - Auditoría completa con 4 revisores: **Search SEO 85,4 (B) · IA 71,3 (C)**. Informe en
   `~/.claude/plugins/data/claude-seo-ai-claude-seo-ai/runs/nodrasoft.com/2026-12-10T17-14-13Z/report.md`.
 - Hecho (decisión 42): frase de respuesta bajo "¿Cuánto cuesta…?" en páginas web y tienda, y bajo "¿WhatsApp o pagos
@@ -75,8 +75,9 @@ servicios): parar y avisarle a Danny para volver a Fable. No improvisar.
   con enlace; planes de Agenda "al mes"; leyes, IDC y Kolau con su fuente oficial (Kolau ahora dice MinTIC, no la
   Alcaldía); ficha en privacidad y términos; fechas de páginas web y tienda al 10-dic (página y sitemap).
 - Revisado: `npm run build` sin errores; 0 preguntas sin respuesta directa; capturas a 360 px de tienda y guía bien.
-- ▶ Falta: OK de Danny → `npx -y firebase-tools deploy --only hosting`, verificar en vivo y pedir reindexar páginas
-  web y tienda en Search Console. Pendiente de Danny: enlace de Maps del Perfil, TikTok, permiso CORISOC.
+- **PUBLICADO** con OK de Danny ("publica") el 2026-12-10 y verificado en vivo: las 7 páginas responden 200 con la
+  ficha del negocio; frases nuevas, leyes, firma, nota de MinTIC, "al mes" y lastmod 10-dic presentes; encabezados de
+  seguridad intactos. ▶ Falta: Danny pide reindexar páginas web y tienda en Search Console. Pendiente de Danny: enlace de Maps del Perfil, TikTok, permiso CORISOC.
 - ▶ Enero 2027: volver a revisar los precios de la guía (dice "Precios 2026").
 
 ## 2026-11-23: auditoría del lunes (solo revisión, nada cambió)
